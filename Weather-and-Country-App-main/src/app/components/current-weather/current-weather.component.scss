@@ -1,0 +1,235 @@
+.current-weather-card {
+    .card {
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(240, 147, 251, 0.1) 100%);
+      backdrop-filter: blur(25px);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      box-shadow: 0 12px 40px rgba(31, 38, 135, 0.2);
+      transition: var(--transition);
+      position: relative;
+
+      &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(45deg,
+          rgba(102, 126, 234, 0.05) 0%,
+          rgba(240, 147, 251, 0.05) 50%,
+          rgba(118, 75, 162, 0.05) 100%);
+        border-radius: var(--radius-xl);
+        z-index: -1;
+      }
+
+      &:hover {
+        transform: translateY(-10px) scale(1.02);
+        box-shadow: 0 25px 50px rgba(102, 126, 234, 0.25);
+        border-color: rgba(102, 126, 234, 0.5);
+      }
+
+      .card-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 50%, var(--secondary-color) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        text-align: center;
+        margin-bottom: 1.5rem;
+        border-bottom: 3px solid transparent;
+        border-image: linear-gradient(90deg, var(--primary-color), var(--accent-color), var(--secondary-color)) 1;
+        padding-bottom: 1rem;
+        position: relative;
+
+        &::after {
+          content: '🌤️';
+          position: absolute;
+          right: 10px;
+          top: 50%;
+          transform: translateY(-50%);
+          font-size: 1.2rem;
+          animation: pulse 2s infinite;
+        }
+      }
+    }
+
+    .weather-main {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 2rem;
+      position: relative;
+
+      .weather-icon {
+        position: relative;
+        margin-bottom: 1rem;
+
+        img {
+          width: 140px;
+          height: 140px;
+          filter: drop-shadow(0 8px 16px rgba(102, 126, 234, 0.4));
+          animation: float 4s ease-in-out infinite;
+          transition: var(--transition);
+        }
+
+        &::before {
+          content: '';
+          position: absolute;
+          top: -10px;
+          left: -10px;
+          right: -10px;
+          bottom: -10px;
+          background: radial-gradient(circle, rgba(102, 126, 234, 0.1) 0%, transparent 70%);
+          border-radius: 50%;
+          animation: glow 3s ease-in-out infinite alternate;
+        }
+      }
+
+      .temperature {
+        margin: 1rem 0;
+        text-align: center;
+
+        .temp-value {
+          font-size: 4rem;
+          font-weight: 800;
+          background: linear-gradient(135deg,
+            var(--primary-color) 0%,
+            var(--accent-color) 25%,
+            var(--sunny-yellow) 50%,
+            var(--secondary-color) 75%,
+            var(--rainy-blue) 100%);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          background-clip: text;
+          line-height: 1;
+          text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+          position: relative;
+          display: inline-block;
+
+          &::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            border-radius: 2px;
+          }
+        }
+
+        .temp-unit {
+          font-size: 1.8rem;
+          vertical-align: super;
+          color: var(--text-light);
+          margin-left: 0.25rem;
+        }
+      }
+
+      .description {
+        font-size: 1.3rem;
+        text-align: center;
+        font-weight: 600;
+        color: var(--text-color);
+        background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        text-transform: capitalize;
+        letter-spacing: 0.5px;
+      }
+    }
+
+    .weather-details {
+      .detail-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 1.25rem;
+        padding: 1rem;
+        border-radius: var(--radius);
+        background: rgba(255, 255, 255, 0.5);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(102, 126, 234, 0.1);
+        transition: var(--transition);
+
+        &:last-child {
+          margin-bottom: 0;
+        }
+
+        &:hover {
+          transform: translateX(5px);
+          background: rgba(255, 255, 255, 0.8);
+          box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+        }
+
+        i {
+          margin-right: 1rem;
+          font-size: 1.4rem;
+          width: 24px;
+          text-align: center;
+          background: linear-gradient(135deg, var(--accent-color) 0%, var(--primary-color) 100%);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          background-clip: text;
+          filter: drop-shadow(0 2px 4px rgba(240, 147, 251, 0.3));
+        }
+
+        span {
+          font-size: 1.1rem;
+          color: var(--text-color);
+          font-weight: 500;
+          flex: 1;
+        }
+
+        .value {
+          font-weight: 700;
+          color: var(--primary-color);
+          font-size: 1.2rem;
+        }
+      }
+    }
+  }
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+@keyframes glow {
+  0% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: translateY(-50%) scale(1);
+  }
+  50% {
+    transform: translateY(-50%) scale(1.1);
+  }
+}
+    }
+  }
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}

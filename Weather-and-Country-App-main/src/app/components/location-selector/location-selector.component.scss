@@ -1,0 +1,166 @@
+.location-selector-card {
+    .card {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(240, 147, 251, 0.05) 100%);
+      backdrop-filter: blur(25px);
+      border-radius: var(--radius-xl);
+      border: 2px solid rgba(102, 126, 234, 0.2);
+      box-shadow: 0 12px 40px rgba(31, 38, 135, 0.12);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+
+      &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, var(--primary-color) 0%, var(--accent-color) 50%, var(--secondary-color) 100%);
+        border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+      }
+
+      &::after {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(102, 126, 234, 0.03) 0%, transparent 70%);
+        animation: rotate 20s linear infinite;
+        z-index: -1;
+      }
+
+      &:hover {
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: var(--shadow-xl);
+        border-color: rgba(102, 126, 234, 0.4);
+
+        &::before {
+          height: 6px;
+          box-shadow: 0 0 20px rgba(102, 126, 234, 0.3);
+        }
+      }
+
+      .card-title {
+        font-weight: 700;
+        background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        font-size: 1.6rem;
+        text-align: center;
+        margin-bottom: 1.5rem;
+        position: relative;
+
+        &::after {
+          content: '📍';
+          position: absolute;
+          right: 10px;
+          top: 50%;
+          transform: translateY(-50%);
+          font-size: 1.3rem;
+          animation: pulse 2s infinite;
+        }
+      }
+    }
+
+    .form-label {
+      font-weight: 600;
+      color: var(--text-color);
+      font-size: 1rem;
+      margin-bottom: 0.75rem;
+      display: block;
+      background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .form-select, .form-control {
+      border-radius: var(--radius);
+      padding: 0.875rem 1rem;
+      transition: var(--transition);
+      border: 2px solid rgba(102, 126, 234, 0.2);
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(10px);
+      font-size: 1rem;
+      font-weight: 500;
+      position: relative;
+
+      &:focus {
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+        background: white;
+        transform: translateY(-2px);
+      }
+
+      &::placeholder {
+        color: var(--text-light);
+        font-weight: 400;
+      }
+    }
+
+    .city-dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      max-height: 280px;
+      overflow-y: auto;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-xl);
+      margin-top: 8px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      border: 2px solid rgba(102, 126, 234, 0.2);
+
+      .list-group-item {
+        cursor: pointer;
+        padding: 0.875rem 1rem;
+        transition: var(--transition);
+        border: none;
+        background: transparent;
+        position: relative;
+
+        &:first-child {
+          border-top-left-radius: var(--radius);
+          border-top-right-radius: var(--radius);
+        }
+
+        &:last-child {
+          border-bottom-left-radius: var(--radius);
+          border-bottom-right-radius: var(--radius);
+        }
+
+        &:hover {
+          background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(240, 147, 251, 0.1) 100%);
+          transform: translateX(5px);
+          box-shadow: 0 4px 12px rgba(102, 126, 234, 0.1);
+
+          &::before {
+            content: '→';
+            position: absolute;
+            right: 15px;
+            color: var(--primary-color);
+            font-weight: bold;
+          }
+        }
+
+        &:active {
+          transform: translateX(5px) scale(0.98);
+        }
+      }
+    }
+  }
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
